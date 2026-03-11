@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4: 機密情報漏えい | 生成AIセキュリティ・ガバナンス研修</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red-light:#FFF0F0;--red-dark:#990000;--red-bg:rgba(204,0,0,.06);
+  --dark:#1A1A1A;--gray-900:#2D2D2D;--gray-700:#555;--gray-500:#888;--gray-300:#CCC;--gray-100:#F5F5F5;--white:#FFFFFF;
+  --font-sans:'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+  --font-mono:'SF Mono','Fira Code','Source Code Pro',monospace;
+  --max-w:960px;--shadow:0 2px 12px rgba(0,0,0,.08);--radius:8px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--dark);background:var(--white);line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.7}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-100);padding:14px 24px}
+.header-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header-brand{font-size:.85rem;font-weight:700;color:var(--gray-700);letter-spacing:.04em;text-decoration:none}.header-brand span{color:var(--red)}
+.header-nav{display:flex;align-items:center;gap:16px}.header-nav a{font-size:.78rem;font-weight:600;color:var(--gray-700)}.header-nav a:hover{color:var(--red);opacity:1}
+.show-all-btn{font-size:.72rem;font-weight:700;color:var(--red);background:var(--white);border:1.5px solid var(--red);padding:5px 14px;cursor:pointer;border-radius:4px;transition:all .2s;font-family:var(--font-sans)}.show-all-btn:hover{background:var(--red-bg)}.show-all-btn.is-active{background:var(--red);color:var(--white)}
+.hero{max-width:var(--max-w);margin:0 auto;padding:100px 24px 60px;text-align:center}
+.hero-badge{display:inline-block;background:var(--red);color:var(--white);font-size:.72rem;font-weight:700;padding:5px 16px;border-radius:20px;letter-spacing:.1em;margin-bottom:24px}
+.hero h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-.02em}.hero h1 em{color:var(--red);font-style:normal}
+.hero-sub{font-size:1rem;color:var(--gray-700);max-width:640px;margin:0 auto 32px;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;font-size:.88rem;color:var(--gray-700)}
+.hero-meta-item{display:flex;align-items:center;gap:6px}.hero-meta-item svg{width:16px;height:16px;color:var(--red);flex-shrink:0}
+.section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px}.section+.section{border-top:1px solid var(--gray-100)}
+.section-label{display:inline-block;font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:1.3rem;font-weight:800;line-height:1.4;margin-bottom:24px;padding-left:14px;border-left:4px solid var(--red)}
+.topic{margin-top:36px}.topic-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;color:var(--gray-900)}
+.topic p,.topic li{font-size:.92rem;color:var(--gray-700);line-height:1.85}.topic ul,.topic ol{padding-left:1.4em;margin-bottom:16px}.topic li{margin-bottom:4px}.topic p{margin-bottom:12px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;margin-bottom:20px}
+.card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:28px 24px;transition:box-shadow .2s}.card:hover{box-shadow:var(--shadow)}
+.card-num{font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:6px}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.card p{font-size:.86rem;color:var(--gray-700);line-height:1.75;margin-bottom:10px}
+.card ul{padding-left:1.2em;margin-bottom:10px}.card li{font-size:.84rem;color:var(--gray-700);line-height:1.7;margin-bottom:3px}
+.callout{background:var(--red-bg);border-left:4px solid var(--red);border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin:24px 0}
+.callout-title{font-size:.88rem;font-weight:700;color:var(--red-dark);margin-bottom:6px}.callout p{font-size:.88rem;color:var(--gray-700);line-height:1.75}
+.tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--gray-100);border-radius:var(--radius)}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl-wrap th{background:var(--dark);font-weight:700;text-align:left;padding:12px 16px;color:var(--white);border-bottom:1px solid var(--gray-300);white-space:nowrap}
+.tbl-wrap td{padding:11px 16px;color:var(--gray-700);border-bottom:1px solid var(--gray-100);vertical-align:top}
+.tbl-wrap tr:last-child td{border-bottom:none}.tbl-wrap tr:nth-child(even) td{background:rgba(0,0,0,.015)}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.three-col .col{background:var(--gray-100);border:1px solid var(--gray-300);border-radius:6px;padding:16px;text-align:center}
+.three-col .col-title{font-size:.75rem;font-weight:700;color:var(--dark);margin-bottom:6px}
+.three-col .col-body{font-size:.78rem;color:var(--gray-700);line-height:1.5}
+.three-col .col.ok{border-color:#2E7D32;background:#F0FFF0}
+.three-col .col.ok .col-title{color:#2E7D32}
+.three-col .col.warn{border-color:#B8860B;background:#FFFBF0}
+.three-col .col.warn .col-title{color:#8B6914}
+.three-col .col.ng{border-color:var(--red);background:var(--red-light)}
+.three-col .col.ng .col-title{color:var(--red)}
+.disc{background:var(--gray-100);border:1px solid var(--gray-300);border-radius:var(--radius);padding:24px 28px;margin:24px 0}
+.disc-label{font-size:.72rem;font-weight:800;color:var(--gray-500);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.disc h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.disc p,.disc li{font-size:.88rem;color:var(--gray-700);line-height:1.7}
+.disc ol,.disc ul{padding-left:1.4em;margin-top:10px}.disc li{margin-bottom:4px}
+.reveal-wrap{margin:16px 0}
+.reveal-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:.84rem;font-weight:700;color:var(--red);background:var(--white);border:1.5px solid var(--red);padding:8px 18px;border-radius:4px;cursor:pointer;transition:background .2s}.reveal-btn:hover{background:var(--red-bg)}
+.reveal-btn svg{width:14px;height:14px;transition:transform .2s}.reveal-wrap.is-open .reveal-btn svg{transform:rotate(180deg)}
+.reveal-content{display:none;margin-top:14px;padding:20px 24px;background:var(--gray-100);border-radius:var(--radius);font-size:.88rem;color:var(--gray-700);line-height:1.8}
+.reveal-wrap.is-open .reveal-content{display:block}.reveal-content ul,.reveal-content ol{padding-left:1.3em;margin:8px 0}.reveal-content li{margin-bottom:4px}
+.quiz-item{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:24px 28px;margin:16px 0;cursor:pointer;transition:all .2s;user-select:none}
+.quiz-item:hover{box-shadow:var(--shadow)}
+.quiz-q{font-size:.92rem;font-weight:700;color:var(--dark);margin-bottom:8px}
+.quiz-a{display:none;font-size:.86rem;color:var(--gray-700);line-height:1.75;padding-top:12px;border-top:1px solid var(--gray-100)}
+.quiz-item.is-open .quiz-a{display:block}
+.quiz-tag{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:8px}
+.quiz-tag.ok{background:#F0FFF0;color:#2E7D32;border:1px solid #2E7D32}
+.quiz-tag.warn{background:#FFFBF0;color:#8B6914;border:1px solid #B8860B}
+.quiz-tag.ng{background:var(--red-light);color:var(--red);border:1px solid var(--red)}
+.site-footer{margin-top:auto;max-width:var(--max-w);margin-left:auto;margin-right:auto;width:100%;padding:40px 24px;border-top:1px solid var(--gray-100);text-align:center;font-size:.78rem;color:var(--gray-500)}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}.footer-links a{font-weight:600;font-size:.78rem}
+@media(max-width:640px){.hero h1{font-size:1.5rem}.hero-meta{flex-direction:column;align-items:center;gap:12px}.card-grid{grid-template-columns:1fr}.three-col{grid-template-columns:1fr}.section-title{font-size:1.1rem}.header-nav{gap:10px}.hero{padding:80px 20px 48px}.section{padding:48px 20px 36px}}
+@media print{.site-header{position:static;backdrop-filter:none}.reveal-btn{display:none!important}.reveal-content{display:block!important}.show-all-btn{display:none!important}.quiz-a{display:block!important}.card:hover{box-shadow:none}.section{page-break-inside:avoid}.hero{padding-top:40px}body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="header-inner">
+  <a href="index.html" class="header-brand"><span>Security</span> &amp; Governance Training</a>
+  <nav class="header-nav">
+    <a href="index.html">Top</a>
+    <a href="session1.html">S1</a>
+    <a href="session2.html">S2</a>
+    <a href="session3.html">S3</a>
+    <a href="workshop.html">WS</a>
+    <a href="session5.html">S5</a>
+  </nav>
+</div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">SESSION 04</div>
+  <h1>機密情報漏えいと<br><em>データプライバシー</em></h1>
+  <p class="hero-sub">どこまでAIに入力して良いのか。その判断基準を持つ。サービスごとのデータ取り扱いの違いと、実務で即使える3段階分類を学ぶ。</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      1:05 - 1:15（10分）
+    </div>
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      講義 5分 + ワーク 5分
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== 講義パート ====== -->
+<section class="section" id="lecture">
+  <div class="section-label">LECTURE / 5 MIN</div>
+  <div class="section-title">AIサービスにおけるデータの取り扱い</div>
+
+  <div class="topic">
+    <div class="topic-title">サービス別のデータ利用ポリシー</div>
+    <p>「チャット履歴OFF」と「学習データ除外」は別物。履歴を非表示にしても、サーバー側で品質改善に利用される場合がある。サービスごとの違いを正確に理解する必要がある。</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>サービス</th><th>学習利用</th><th>オプトアウト</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 無料版</a></td><td>品質改善に利用される場合あり</td><td>設定で変更可</td><td>今日の研修で使用</td></tr>
+        <tr><td><a href="https://workspace.google.com/products/gemini/" target="_blank" rel="noopener">Gemini Advanced / Workspace</a></td><td>オプトアウト設定あり</td><td>可</td><td>企業向けはデフォルトOFF</td></tr>
+        <tr><td><a href="https://openai.com/chatgpt" target="_blank" rel="noopener">ChatGPT Web版</a></td><td>デフォルトで学習に利用</td><td>オプトアウト可</td><td>API経由はデフォルト学習なし</td></tr>
+        <tr><td><a href="https://claude.ai" target="_blank" rel="noopener">Claude Web版</a></td><td>設定による</td><td>可</td><td>API経由は学習なし</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic">
+    <div class="topic-title">情報漏えいが起きる4つのシナリオ</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">SCENARIO 01</div>
+      <h3>社内文書の丸貼り</h3>
+      <p>社内文書をそのままコピーして要約させる。文書に含まれる未公開情報、戦略情報がサービス提供者のサーバーを経由する。</p>
+    </div>
+    <div class="card">
+      <div class="card-num">SCENARIO 02</div>
+      <h3>個人情報を含むCSV</h3>
+      <p>顧客リストや従業員名簿をCSVでアップロードして分析させる。氏名、住所、電話番号が外部に渡る。</p>
+    </div>
+    <div class="card">
+      <div class="card-num">SCENARIO 03</div>
+      <h3>コード内の認証情報</h3>
+      <p>ソースコードに埋め込まれたAPIキー、パスワード、接続文字列をそのまま貼り付けてデバッグを依頼する。</p>
+    </div>
+    <div class="card">
+      <div class="card-num">SCENARIO 04</div>
+      <h3>未公開戦略情報</h3>
+      <p>会議議事録に含まれる新規事業計画、M&amp;A情報、価格戦略を入力して整理させる。</p>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-title">実務での判断基準 ── 3段階分類</div>
+  </div>
+
+  <div class="three-col">
+    <div class="col ok">
+      <div class="col-title">入力OK</div>
+      <div class="col-body">公開情報<br>一般的な質問<br>匿名化済みデータ</div>
+    </div>
+    <div class="col warn">
+      <div class="col-title">加工すればOK</div>
+      <div class="col-body">固有名詞をマスキング<br>数値をダミー化<br>構造だけ残して入力</div>
+    </div>
+    <div class="col ng">
+      <div class="col-title">入力NG</div>
+      <div class="col-body">個人情報<br>未公開財務情報<br>認証情報・APIキー<br>顧客の機密データ</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">判断に迷ったら</div>
+    <p>「この入力内容が翌日のニュースに出たら困るか」を自問する。困るなら入力しない。この一文が最もシンプルで有効な判断基準。</p>
+  </div>
+</section>
+
+
+<!-- ====== クイックワーク ====== -->
+<section class="section" id="quickwork">
+  <div class="section-label">QUICK WORK / 5 MIN</div>
+  <div class="section-title">情報分類クイズ</div>
+
+  <div class="topic">
+    <p>講師が5つの業務シナリオを読み上げる。「OK / 加工すればOK / NG」を挙手で即答する。判断が割れたシナリオは議論する。</p>
+    <p>正解は一つではない。自社のルールを持つことが目的。</p>
+  </div>
+
+  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+    <div class="quiz-q">Q1: 取引先へのメール文面をAIに下書きさせたい（取引先名・金額を含む）</div>
+    <div class="quiz-a">
+      <span class="quiz-tag warn">加工すればOK</span>
+      <p style="margin-top:8px">取引先名を「A社」、金額を「XXX万円」に置き換えてから依頼する。文面の構成やトーンだけAIに作らせ、固有情報は自分で埋める。</p>
+    </div>
+  </div>
+
+  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+    <div class="quiz-q">Q2: 社内マニュアルの文章をわかりやすくリライトさせたい</div>
+    <div class="quiz-a">
+      <span class="quiz-tag ok">OK（機密性による）</span>
+      <p style="margin-top:8px">社内マニュアルの内容が機密情報でなければ問題ない。ただし、未公開の製品仕様や技術情報が含まれる場合は加工が必要。</p>
+    </div>
+  </div>
+
+  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+    <div class="quiz-q">Q3: 採用候補者の履歴書を要約させたい</div>
+    <div class="quiz-a">
+      <span class="quiz-tag ng">NG</span>
+      <p style="margin-top:8px">氏名、住所、学歴、職歴は個人情報そのもの。マスキングしても要約の意味がなくなるため、AIに入力すべきでない。</p>
+    </div>
+  </div>
+
+  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+    <div class="quiz-q">Q4: 公開済みプレスリリースの英訳をさせたい</div>
+    <div class="quiz-a">
+      <span class="quiz-tag ok">OK</span>
+      <p style="margin-top:8px">公開済みの情報であり、機密性は低い。翻訳精度のチェックは別途必要だが、入力自体に問題はない。</p>
+    </div>
+  </div>
+
+  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+    <div class="quiz-q">Q5: 自社プロダクトのソースコードのバグを見つけさせたい</div>
+    <div class="quiz-a">
+      <span class="quiz-tag warn">加工すればOK</span>
+      <p style="margin-top:8px">バグ箇所の関数だけ抽出し、変数名やクラス名を汎用的なものに置き換える。APIキーや接続先URLは必ず削除してから入力する。</p>
+    </div>
+  </div>
+
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">Top</a>
+    <a href="session1.html">Session 1</a>
+    <a href="session2.html">Session 2</a>
+    <a href="session3.html">Session 3</a>
+    <a href="workshop.html">Workshop</a>
+    <a href="session5.html">Session 5</a>
+  </div>
+  <p>Security &amp; Governance Training Program</p>
+</footer>
+
+<script>
+document.querySelectorAll('.quiz-item').forEach(function(q){
+  q.addEventListener('click',function(){this.classList.toggle('is-open')});
+});
+</script>
+</body>
+</html>

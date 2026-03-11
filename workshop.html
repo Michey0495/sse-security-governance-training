@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop: 発展Gemハンズオン | 生成AIセキュリティ・ガバナンス研修</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red-light:#FFF0F0;--red-dark:#990000;--red-bg:rgba(204,0,0,.06);
+  --dark:#1A1A1A;--gray-900:#2D2D2D;--gray-700:#555;--gray-500:#888;--gray-300:#CCC;--gray-100:#F5F5F5;--white:#FFFFFF;
+  --font-sans:'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+  --font-mono:'SF Mono','Fira Code','Source Code Pro',monospace;
+  --max-w:960px;--shadow:0 2px 12px rgba(0,0,0,.08);--radius:8px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--dark);background:var(--white);line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.7}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-100);padding:14px 24px}
+.header-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header-brand{font-size:.85rem;font-weight:700;color:var(--gray-700);letter-spacing:.04em;text-decoration:none}.header-brand span{color:var(--red)}
+.header-nav{display:flex;align-items:center;gap:16px}.header-nav a{font-size:.78rem;font-weight:600;color:var(--gray-700)}.header-nav a:hover{color:var(--red);opacity:1}
+.hero{max-width:var(--max-w);margin:0 auto;padding:100px 24px 60px;text-align:center}
+.hero-badge{display:inline-block;background:var(--red);color:var(--white);font-size:.72rem;font-weight:700;padding:5px 16px;border-radius:20px;letter-spacing:.1em;margin-bottom:24px}
+.hero h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-.02em}.hero h1 em{color:var(--red);font-style:normal}
+.hero-sub{font-size:1rem;color:var(--gray-700);max-width:640px;margin:0 auto 32px;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;font-size:.88rem;color:var(--gray-700)}
+.hero-meta-item{display:flex;align-items:center;gap:6px}.hero-meta-item svg{width:16px;height:16px;color:var(--red);flex-shrink:0}
+.section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px}.section+.section{border-top:1px solid var(--gray-100)}
+.section-label{display:inline-block;font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:1.3rem;font-weight:800;line-height:1.4;margin-bottom:24px;padding-left:14px;border-left:4px solid var(--red)}
+.topic{margin-top:36px}.topic-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;color:var(--gray-900)}
+.topic p,.topic li{font-size:.92rem;color:var(--gray-700);line-height:1.85}.topic ul,.topic ol{padding-left:1.4em;margin-bottom:16px}.topic li{margin-bottom:4px}.topic p{margin-bottom:12px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px;margin-bottom:20px}
+.card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:28px 24px;transition:box-shadow .2s}.card:hover{box-shadow:var(--shadow)}
+.card-num{font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:6px}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.card p{font-size:.86rem;color:var(--gray-700);line-height:1.75;margin-bottom:10px}
+.card ul{padding-left:1.2em;margin-bottom:10px}.card li{font-size:.84rem;color:var(--gray-700);line-height:1.7;margin-bottom:3px}
+.callout{background:var(--red-bg);border-left:4px solid var(--red);border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin:24px 0}
+.callout-title{font-size:.88rem;font-weight:700;color:var(--red-dark);margin-bottom:6px}.callout p{font-size:.88rem;color:var(--gray-700);line-height:1.75}
+.disc{background:var(--gray-100);border:1px solid var(--gray-300);border-radius:var(--radius);padding:24px 28px;margin:24px 0}
+.disc-label{font-size:.72rem;font-weight:800;color:var(--gray-500);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.disc h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.disc p,.disc li{font-size:.88rem;color:var(--gray-700);line-height:1.7}
+.disc ol,.disc ul{padding-left:1.4em;margin-top:10px}.disc li{margin-bottom:4px}
+.code-block{background:var(--gray-900);color:#E0E0E0;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;padding:20px 24px;border-radius:var(--radius);overflow-x:auto;margin:16px 0;white-space:pre}
+.code-block .cm{color:#6A9955}
+.flow{margin:24px 0;padding-left:32px;position:relative}
+.flow::before{content:'';position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--gray-300)}
+.flow-step{position:relative;padding:12px 0 12px 22px}
+.flow-step::before{content:'';position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2.5px solid var(--red)}
+.flow-step.is-end::before{background:var(--red);border-color:var(--red)}
+.flow-step-label{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:3px}
+.flow-step-desc{font-size:.84rem;color:var(--gray-700);line-height:1.6}
+.ref-section{margin-top:24px;padding-top:16px;border-top:1px solid var(--gray-100)}
+.ref-title{font-size:.72rem;font-weight:700;color:var(--gray-500);letter-spacing:.06em;margin-bottom:8px}
+.ref-link{display:inline-block;font-size:.75rem;font-weight:600;color:var(--gray-700);background:var(--gray-100);padding:4px 12px;border-radius:4px;margin:0 6px 6px 0;border:1px solid var(--gray-300);transition:all .15s;text-decoration:none}.ref-link:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);opacity:1}
+.site-footer{margin-top:auto;max-width:var(--max-w);margin-left:auto;margin-right:auto;width:100%;padding:40px 24px;border-top:1px solid var(--gray-100);text-align:center;font-size:.78rem;color:var(--gray-500)}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}.footer-links a{font-weight:600;font-size:.78rem}
+@media(max-width:640px){.hero h1{font-size:1.5rem}.hero-meta{flex-direction:column;align-items:center;gap:12px}.card-grid{grid-template-columns:1fr}.section-title{font-size:1.1rem}.header-nav{gap:10px}.hero{padding:80px 20px 48px}.section{padding:48px 20px 36px}}
+@media print{.site-header{position:static;backdrop-filter:none}.card:hover{box-shadow:none}.section{page-break-inside:avoid}.hero{padding-top:40px}body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="header-inner">
+  <a href="index.html" class="header-brand"><span>Security</span> &amp; Governance Training</a>
+  <nav class="header-nav">
+    <a href="index.html">Top</a>
+    <a href="session1.html">S1</a>
+    <a href="session2.html">S2</a>
+    <a href="session3.html">S3</a>
+    <a href="session4.html">S4</a>
+    <a href="session5.html">S5</a>
+  </nav>
+</div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">WORKSHOP</div>
+  <h1>発展Gemハンズオン<br><em>業務で使えるGemテンプレート</em></h1>
+  <p class="hero-sub">Session 1〜4で学んだセキュリティ知識を組み込み、実務で即活用できるGemを作成する。3つのテンプレートから1つ選んで取り組む。</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      1:15 - 1:25（10分）
+    </div>
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      実践 10分
+    </div>
+  </div>
+</div>
+
+
+<section class="section" id="overview">
+  <div class="section-label">HANDS-ON / 10 MIN</div>
+  <div class="section-title">3つのGemテンプレートから1つ選んで作成する</div>
+
+  <div class="topic">
+    <p>ここまでの研修で扱ったリスク（ハルシネーション、権利侵害、プロンプトインジェクション、機密情報漏えい）への対策を、<a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>のシステム指示に組み込むことで、日常業務の安全性を底上げする。自分の業務に最も近いテンプレートを選んで作成してほしい。</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">TEMPLATE 01</div>
+      <h3>個人情報マスキングアシスタント</h3>
+      <p>入力テキストから個人情報を検出し、ダミーデータに置換してから処理するGem。Session 4で学んだ情報分類の知識を直接活用する。</p>
+      <ul>
+        <li>氏名・住所・電話番号・メールアドレスの検出</li>
+        <li>マスキング後も文脈を保持</li>
+        <li>置換箇所を明示して透明性を確保</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">TEMPLATE 02</div>
+      <h3>セキュアメールドラフター</h3>
+      <p>メール下書き時に、機密情報の混入チェックとファクトチェックを自動実行するGem。Session 1と4の知識を組み合わせる。</p>
+      <ul>
+        <li>固有名詞・金額・日付の確認を促す</li>
+        <li>社外秘レベルの情報を検出して警告</li>
+        <li>出典不明の数値には[要確認]を付与</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">TEMPLATE 03</div>
+      <h3>コードセキュリティチェッカー</h3>
+      <p>入力コードに対して、パッケージの実在性確認やAPIキー検出を行うGem。Session 1〜3の知識を技術面で応用する。</p>
+      <ul>
+        <li>依存パッケージ名の実在確認を促す</li>
+        <li>APIキー・トークンのハードコード検出</li>
+        <li>OWASPベースのチェックリスト適用</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="template1">
+  <div class="section-label">TEMPLATE 01</div>
+  <div class="section-title">個人情報マスキングアシスタント</div>
+
+  <div class="disc">
+    <div class="disc-label">EXERCISE</div>
+    <h3><a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>を作成し、テスト入力で動作を確認する</h3>
+    <ol>
+      <li><a href="https://gemini.google.com/gems/create" target="_blank" rel="noopener">Gem作成画面</a>を開く</li>
+      <li>以下のシステム指示を設定する</li>
+      <li>テスト入力で正しくマスキングされるか確認する</li>
+    </ol>
+  </div>
+
+  <div class="code-block"><span class="cm">// Gem のシステム指示</span>
+
+あなたは個人情報マスキング専門アシスタントです。
+以下のルールを厳守してください:
+
+1. 入力テキスト中の以下の情報を検出し、ダミーデータに置換すること
+   - 氏名 → 「山田太郎」「佐藤花子」等の汎用名に置換
+   - 住所 → 「東京都千代田区1-1-1」等に置換
+   - 電話番号 → 「03-0000-0000」に置換
+   - メールアドレス → 「example@example.com」に置換
+   - マイナンバー・クレジットカード番号 → 「****」に置換
+2. 置換した箇所は [マスキング済] と注記すること
+3. マスキング後のテキストの文脈・意味は可能な限り保持すること
+4. マスキング完了後に「マスキング箇所一覧」を末尾に表示すること</div>
+
+  <div class="callout">
+    <div class="callout-title">テスト入力の例</div>
+    <p>「弊社の田中一郎（tanaka@company.co.jp、090-1234-5678）宛に、港区赤坂2-3-4のオフィスへ資料を送付してください。請求額は150万円です。」</p>
+  </div>
+</section>
+
+
+<section class="section" id="template2">
+  <div class="section-label">TEMPLATE 02</div>
+  <div class="section-title">セキュアメールドラフター</div>
+
+  <div class="disc">
+    <div class="disc-label">EXERCISE</div>
+    <h3><a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>を作成し、メール下書きで動作を確認する</h3>
+    <ol>
+      <li><a href="https://gemini.google.com/gems/create" target="_blank" rel="noopener">Gem作成画面</a>を開く</li>
+      <li>以下のシステム指示を設定する</li>
+      <li>業務メールのシナリオでテストする</li>
+    </ol>
+  </div>
+
+  <div class="code-block"><span class="cm">// Gem のシステム指示</span>
+
+あなたはセキュリティ意識の高いメール下書きアシスタントです。
+以下のルールを厳守してください:
+
+1. メール文面を作成する前に、入力情報の機密レベルを判定すること
+   - 個人情報が含まれている → 警告を表示し、マスキング提案
+   - 未公開の金額・戦略情報 → 「社外秘の可能性あり」と警告
+   - APIキー・パスワード → 絶対にメール本文に含めない
+2. メール内の固有名詞（人名・社名・製品名）には [要確認] を付与
+3. 数値データ（金額・日付・件数）には出典の記載を促すこと
+4. 下書き完了後に「セキュリティチェック結果」を表示すること
+   - 機密情報の検出有無
+   - ファクトチェック推奨箇所
+   - 送信前の確認事項</div>
+
+  <div class="callout">
+    <div class="callout-title">テスト入力の例</div>
+    <p>「先日の打ち合わせの件で、A社の鈴木部長宛にメールを書いてください。来月の契約更新（年額2,400万円）の日程調整と、新プロジェクトの予算案（社内検討中・未公開）の共有が目的です。」</p>
+  </div>
+</section>
+
+
+<section class="section" id="template3">
+  <div class="section-label">TEMPLATE 03</div>
+  <div class="section-title">コードセキュリティチェッカー</div>
+
+  <div class="disc">
+    <div class="disc-label">EXERCISE</div>
+    <h3><a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>を作成し、コードスニペットで動作を確認する</h3>
+    <ol>
+      <li><a href="https://gemini.google.com/gems/create" target="_blank" rel="noopener">Gem作成画面</a>を開く</li>
+      <li>以下のシステム指示を設定する</li>
+      <li>テスト用コードで検出精度を確認する</li>
+    </ol>
+  </div>
+
+  <div class="code-block"><span class="cm">// Gem のシステム指示</span>
+
+あなたはコードセキュリティ専門のレビューアシスタントです。
+以下のルールを厳守してください:
+
+1. 入力されたコードに以下のリスクがないかチェックすること
+   - APIキー・トークン・パスワードのハードコード
+   - 存在が確認できないパッケージ名（AI Package Hallucination対策）
+   - SQLインジェクション・XSS等のOWASP Top 10脆弱性
+2. パッケージ名が含まれる場合は実在確認を促すこと
+   - 「このパッケージ名は実在しますか？npmjs.com / pypi.org で確認してください」
+3. 検出したリスクは重要度（高/中/低）を付けて報告すること
+4. 修正案を具体的なコードで提示すること</div>
+
+  <div class="callout">
+    <div class="callout-title">テスト入力の例</div>
+    <p>以下のようなコードを入力して、APIキーのハードコードや架空パッケージ名が検出されるか確認する。</p>
+  </div>
+
+  <div class="code-block"><span class="cm"># テスト用コード（意図的にリスクを含む）</span>
+
+import flask_security_utils  <span class="cm"># 架空のパッケージ名</span>
+import requests
+
+API_KEY = "sk-abc123def456ghi789"  <span class="cm"># ハードコードされたAPIキー</span>
+
+def get_user(user_id):
+    query = f"SELECT * FROM users WHERE id = {user_id}"  <span class="cm"># SQLインジェクション</span>
+    return db.execute(query)</div>
+</section>
+
+
+<section class="section" id="next">
+  <div class="section-label">TIPS</div>
+  <div class="section-title">時間が余ったら</div>
+
+  <div class="topic">
+    <ul>
+      <li>2つ目のテンプレートに挑戦する</li>
+      <li>自分の実務に合わせてシステム指示をカスタマイズする（例: 業界固有の機密情報パターンを追加）</li>
+      <li>作成したGemを隣の人にテストしてもらい、抜け穴がないか確認する ── Session 3で学んだプロンプトインジェクションの攻撃パターンを使って突破を試みる</li>
+    </ul>
+  </div>
+
+  <div class="ref-section">
+    <div class="ref-title">参考リンク</div>
+    <a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener" class="ref-link">Google Gems 公式ページ</a>
+    <a href="https://blog.google/products/gemini/google-gems-tips/" target="_blank" rel="noopener" class="ref-link">Gems の使い方ガイド (Google Blog)</a>
+    <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener" class="ref-link">OWASP Top 10 for LLM</a>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">Top</a>
+    <a href="session1.html">Session 1</a>
+    <a href="session2.html">Session 2</a>
+    <a href="session3.html">Session 3</a>
+    <a href="session4.html">Session 4</a>
+    <a href="session5.html">Session 5</a>
+  </div>
+  <p>Security &amp; Governance Training Program</p>
+</footer>
+
+</body>
+</html>

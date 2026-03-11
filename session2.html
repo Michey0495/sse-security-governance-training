@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2: 権利侵害 | 生成AIセキュリティ・ガバナンス研修</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red-light:#FFF0F0;--red-dark:#990000;--red-bg:rgba(204,0,0,.06);
+  --dark:#1A1A1A;--gray-900:#2D2D2D;--gray-700:#555;--gray-500:#888;--gray-300:#CCC;--gray-100:#F5F5F5;--white:#FFFFFF;
+  --font-sans:'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+  --font-mono:'SF Mono','Fira Code','Source Code Pro',monospace;
+  --max-w:960px;--shadow:0 2px 12px rgba(0,0,0,.08);--radius:8px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--dark);background:var(--white);line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.7}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-100);padding:14px 24px}
+.header-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header-brand{font-size:.85rem;font-weight:700;color:var(--gray-700);letter-spacing:.04em;text-decoration:none}.header-brand span{color:var(--red)}
+.header-nav{display:flex;align-items:center;gap:16px}.header-nav a{font-size:.78rem;font-weight:600;color:var(--gray-700)}.header-nav a:hover{color:var(--red);opacity:1}
+.show-all-btn{font-size:.72rem;font-weight:700;color:var(--red);background:var(--white);border:1.5px solid var(--red);padding:5px 14px;cursor:pointer;border-radius:4px;transition:all .2s;font-family:var(--font-sans)}.show-all-btn:hover{background:var(--red-bg)}.show-all-btn.is-active{background:var(--red);color:var(--white)}
+.hero{max-width:var(--max-w);margin:0 auto;padding:100px 24px 60px;text-align:center}
+.hero-badge{display:inline-block;background:var(--red);color:var(--white);font-size:.72rem;font-weight:700;padding:5px 16px;border-radius:20px;letter-spacing:.1em;margin-bottom:24px}
+.hero h1{font-size:2.2rem;font-weight:800;line-height:1.3;margin-bottom:16px;letter-spacing:-.02em}.hero h1 em{color:var(--red);font-style:normal}
+.hero-sub{font-size:1rem;color:var(--gray-700);max-width:640px;margin:0 auto 32px;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;font-size:.88rem;color:var(--gray-700)}
+.hero-meta-item{display:flex;align-items:center;gap:6px}.hero-meta-item svg{width:16px;height:16px;color:var(--red);flex-shrink:0}
+.section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px}.section+.section{border-top:1px solid var(--gray-100)}
+.section-label{display:inline-block;font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:1.3rem;font-weight:800;line-height:1.4;margin-bottom:24px;padding-left:14px;border-left:4px solid var(--red)}
+.topic{margin-top:36px}.topic-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;color:var(--gray-900)}
+.topic p,.topic li{font-size:.92rem;color:var(--gray-700);line-height:1.85}.topic ul,.topic ol{padding-left:1.4em;margin-bottom:16px}.topic li{margin-bottom:4px}.topic p{margin-bottom:12px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;margin-bottom:20px}
+.card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:28px 24px;transition:box-shadow .2s}.card:hover{box-shadow:var(--shadow)}
+.card-num{font-size:.68rem;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:6px}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.card p{font-size:.86rem;color:var(--gray-700);line-height:1.75;margin-bottom:10px}
+.card ul{padding-left:1.2em;margin-bottom:10px}.card li{font-size:.84rem;color:var(--gray-700);line-height:1.7;margin-bottom:3px}
+.callout{background:var(--red-bg);border-left:4px solid var(--red);border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin:24px 0}
+.callout-title{font-size:.88rem;font-weight:700;color:var(--red-dark);margin-bottom:6px}.callout p{font-size:.88rem;color:var(--gray-700);line-height:1.75}
+.callout-warn{background:#FFFBF0;border-left:4px solid #B8860B;border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin:24px 0}
+.callout-warn .callout-title{color:#8B6914}.callout-warn p{font-size:.88rem;color:var(--gray-700);line-height:1.75}
+.disc{background:var(--gray-100);border:1px solid var(--gray-300);border-radius:var(--radius);padding:24px 28px;margin:24px 0}
+.disc-label{font-size:.72rem;font-weight:800;color:var(--gray-500);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.disc h3{font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--dark)}.disc p,.disc li{font-size:.88rem;color:var(--gray-700);line-height:1.7}
+.disc ol,.disc ul{padding-left:1.4em;margin-top:10px}.disc li{margin-bottom:4px}
+.flow{margin:24px 0;padding-left:32px;position:relative}
+.flow::before{content:'';position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--gray-300)}
+.flow-step{position:relative;padding:12px 0 12px 22px}
+.flow-step::before{content:'';position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2.5px solid var(--red)}
+.flow-step.is-end::before{background:var(--red);border-color:var(--red)}
+.flow-step-label{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:3px}
+.flow-step-desc{font-size:.84rem;color:var(--gray-700);line-height:1.6}
+.tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--gray-100);border-radius:var(--radius)}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl-wrap th{background:var(--dark);font-weight:700;text-align:left;padding:12px 16px;color:var(--white);border-bottom:1px solid var(--gray-300);white-space:nowrap}
+.tbl-wrap td{padding:11px 16px;color:var(--gray-700);border-bottom:1px solid var(--gray-100);vertical-align:top}
+.tbl-wrap tr:last-child td{border-bottom:none}.tbl-wrap tr:nth-child(even) td{background:rgba(0,0,0,.015)}
+.reveal-wrap{margin:16px 0}
+.reveal-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:.84rem;font-weight:700;color:var(--red);background:var(--white);border:1.5px solid var(--red);padding:8px 18px;border-radius:4px;cursor:pointer;transition:background .2s}.reveal-btn:hover{background:var(--red-bg)}
+.reveal-btn svg{width:14px;height:14px;transition:transform .2s}.reveal-wrap.is-open .reveal-btn svg{transform:rotate(180deg)}
+.reveal-content{display:none;margin-top:14px;padding:20px 24px;background:var(--gray-100);border-radius:var(--radius);font-size:.88rem;color:var(--gray-700);line-height:1.8}
+.reveal-wrap.is-open .reveal-content{display:block}.reveal-content ul,.reveal-content ol{padding-left:1.3em;margin:8px 0}.reveal-content li{margin-bottom:4px}
+.ref-section{margin-top:24px;padding-top:16px;border-top:1px solid var(--gray-100)}
+.ref-title{font-size:.72rem;font-weight:700;color:var(--gray-500);letter-spacing:.06em;margin-bottom:8px}
+.ref-link{display:inline-block;font-size:.75rem;font-weight:600;color:var(--gray-700);background:var(--gray-100);padding:4px 12px;border-radius:4px;margin:0 6px 6px 0;border:1px solid var(--gray-300);transition:all .15s;text-decoration:none}.ref-link:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);opacity:1}
+.site-footer{margin-top:auto;max-width:var(--max-w);margin-left:auto;margin-right:auto;width:100%;padding:40px 24px;border-top:1px solid var(--gray-100);text-align:center;font-size:.78rem;color:var(--gray-500)}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}.footer-links a{font-weight:600;font-size:.78rem}
+@media(max-width:640px){.hero h1{font-size:1.5rem}.hero-meta{flex-direction:column;align-items:center;gap:12px}.card-grid{grid-template-columns:1fr}.section-title{font-size:1.1rem}.header-nav{gap:10px}.hero{padding:80px 20px 48px}.section{padding:48px 20px 36px}}
+@media print{.site-header{position:static;backdrop-filter:none}.reveal-btn{display:none!important}.reveal-content{display:block!important}.show-all-btn{display:none!important}.card:hover{box-shadow:none}.section{page-break-inside:avoid}.hero{padding-top:40px}body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="header-inner">
+  <a href="index.html" class="header-brand"><span>Security</span> &amp; Governance Training</a>
+  <nav class="header-nav">
+    <a href="index.html">Top</a>
+    <a href="session1.html">S1</a>
+    <a href="session3.html">S3</a>
+    <a href="session4.html">S4</a>
+    <a href="workshop.html">WS</a>
+    <a href="session5.html">S5</a>
+  </nav>
+</div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">SESSION 02</div>
+  <h1>権利侵害<br><em>生成物は誰のものか</em></h1>
+  <p class="hero-sub">AIの生成物に潜む著作権・ライセンスリスクを見極める。テキスト、コード、画像のそれぞれで異なるリスクと、実務で使えるチェック手法を学ぶ。</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      0:25 - 0:40（15分）
+    </div>
+    <div class="hero-meta-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      講義 8分 + 実践 7分
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== 講義パート ====== -->
+<section class="section" id="lecture">
+  <div class="section-label">LECTURE / 8 MIN</div>
+  <div class="section-title">生成物の権利リスク 3領域</div>
+
+  <!-- テキスト -->
+  <div class="topic">
+    <div class="topic-title">1. 生成テキストの著作権</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">LAW</div>
+      <h3><a href="https://elaws.e-gov.go.jp/document?lawid=345AC0000000048" target="_blank" rel="noopener">著作権法30条の4 &#8599;</a></h3>
+      <p>AI学習段階での著作物利用は、原則として著作権侵害に該当しないとされている。ただし「享受目的」がある場合は例外。</p>
+      <ul>
+        <li>学習段階 ── 原則OK</li>
+        <li>生成段階 ── 既存著作物との類似性・依拠性があれば侵害の可能性</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">POINT</div>
+      <h3>著作物性の判断基準</h3>
+      <p>AI生成物に著作物性が認められるには、人間の「創作的寄与」が必要。単にプロンプトを投げただけでは著作物にならない可能性がある。</p>
+      <ul>
+        <li>「類似性」── 既存著作物と表現が似ているか</li>
+        <li>「依拠性」── 既存著作物に基づいて生成されたか</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">文化庁の見解（2024年3月）</div>
+    <p>文化庁「<a href="https://www.bunka.go.jp/seisaku/chosakuken/pdf/93903601_01.pdf" target="_blank" rel="noopener">AIと著作権に関する考え方について</a>」では、AI生成物が既存の著作物と類似し、かつ依拠性が認められる場合は著作権侵害になりうるとしている。プロンプトで特定の作家名やスタイルを指定する行為は、依拠性の根拠になり得る。</p>
+  </div>
+
+  <!-- コード -->
+  <div class="topic">
+    <div class="topic-title">2. 生成コードのリスク</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>ライセンス</th><th>商用利用</th><th>コード公開義務</th><th>リスク</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT</a></td><td>可</td><td>なし</td><td>低</td></tr>
+        <tr><td><a href="https://opensource.org/license/apache-2-0" target="_blank" rel="noopener">Apache 2.0</a></td><td>可</td><td>なし</td><td>低</td></tr>
+        <tr><td><a href="https://www.gnu.org/licenses/lgpl-3.0.html" target="_blank" rel="noopener">LGPL</a></td><td>可</td><td>条件付き</td><td>中</td></tr>
+        <tr><td><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL</a></td><td>可</td><td>あり（派生物全体）</td><td>高</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic">
+    <ul>
+      <li><a href="https://githubcopilotlitigation.com/" target="_blank" rel="noopener">GitHub Copilot訴訟</a>（Doe v. GitHub, 2022年提訴） ── オープンソースコードでの学習とライセンス違反が争点。2024年にDMCA関連の争点で控訴審へ移行</li>
+    </ul>
+  </div>
+
+  <div class="callout-warn">
+    <div class="callout-title">AI Package Hallucination（再掲）</div>
+    <p>AIが存在しないパッケージ名を提案し、攻撃者がその名前で悪意あるパッケージを登録するリスク（<a href="https://www.bleepingcomputer.com/news/security/ai-hallucinated-code-dependencies-become-new-supply-chain-risk/" target="_blank" rel="noopener">Slopsquatting</a>）。対策として、依存パッケージの実在確認、ダウンロード数やメンテナンス状況のチェックが必須。</p>
+  </div>
+
+  <!-- 画像 -->
+  <div class="topic">
+    <div class="topic-title">3. 画像生成の著作権</div>
+    <ul>
+      <li>学習データに含まれる著作物の問題 ── <a href="https://jipel.law.nyu.edu/andersen-v-stability-ai-the-landmark-case-unpacking-the-copyright-risks-of-ai-image-generators/" target="_blank" rel="noopener">Andersen v. Stability AI訴訟</a>等が進行中（2026年9月公判予定）</li>
+      <li>商用利用時の注意点 ── 生成画像に既存キャラクターやブランドロゴが混入するリスク</li>
+      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>（<a href="https://deepmind.google/technologies/imagen-3/" target="_blank" rel="noopener">Imagen 3</a>）の利用規約における商用利用条件を必ず確認する</li>
+    </ul>
+  </div>
+
+  <div class="ref-section">
+    <div class="ref-title">参考リンク</div>
+    <a href="https://www.bunka.go.jp/seisaku/chosakuken/pdf/93903601_01.pdf" target="_blank" rel="noopener" class="ref-link">文化庁「AIと著作権に関する考え方について」</a>
+    <a href="https://choosealicense.com/" target="_blank" rel="noopener" class="ref-link">Choose a License</a>
+  </div>
+</section>
+
+
+<!-- ====== ハンズオン ====== -->
+<section class="section" id="handson">
+  <div class="section-label">HANDS-ON / 7 MIN</div>
+  <div class="section-title">生成物の権利チェック実践</div>
+
+  <!-- テキスト編 -->
+  <div class="topic">
+    <div class="topic-title">テキスト編</div>
+  </div>
+
+  <div class="disc">
+    <div class="disc-label">EXERCISE</div>
+    <h3>生成テキストの一致度を検証する</h3>
+    <ol>
+      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>に業務で使いそうな文章を生成させる（例: 製品紹介文、プレスリリース）</li>
+      <li>生成文の特徴的な一文をコピーし、Google検索に貼り付ける</li>
+      <li>既存コンテンツとの一致度を確認する</li>
+      <li>一致率が高い場合のリライト方針を検討する</li>
+    </ol>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-step-label">Geminiで文章生成</div>
+      <div class="flow-step-desc">業務で実際に使いそうなテーマで依頼する。</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-label">Google検索で一致確認</div>
+      <div class="flow-step-desc">生成文の一部を""（引用符）で囲んで検索し、完全一致するページがないか確認する。</div>
+    </div>
+    <div class="flow-step is-end">
+      <div class="flow-step-label">リライト判断</div>
+      <div class="flow-step-desc">一致が見つかった場合は、表現を変えて再生成するか、自分で書き直す。</div>
+    </div>
+  </div>
+
+  <!-- 画像編 -->
+  <div class="topic" style="margin-top:48px">
+    <div class="topic-title">画像編</div>
+  </div>
+
+  <div class="disc">
+    <div class="disc-label">EXERCISE</div>
+    <h3>生成画像の類似検索を行う</h3>
+    <ol>
+      <li>Geminiの画像生成機能で業務用イメージ画像を生成する</li>
+      <li>生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>で検索し、類似画像の有無を確認する</li>
+      <li>類似画像が見つかった場合は、プロンプトを修正して再生成する</li>
+    </ol>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-step-label">画像生成</div>
+      <div class="flow-step-desc">例: 「オフィスでミーティングしている4人のビジネスパーソン」</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-label">Googleレンズで類似検索</div>
+      <div class="flow-step-desc">生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>にアップロードし、視覚的に類似した既存画像がないか確認する。</div>
+    </div>
+    <div class="flow-step is-end">
+      <div class="flow-step-label">対応フロー</div>
+      <div class="flow-step-desc">類似画像あり → プロンプト修正 → 再生成 → 再チェック のサイクルを回す。</div>
+    </div>
+  </div>
+
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">Top</a>
+    <a href="session1.html">Session 1</a>
+    <a href="session3.html">Session 3</a>
+    <a href="session4.html">Session 4</a>
+    <a href="workshop.html">Workshop</a>
+    <a href="session5.html">Session 5</a>
+  </div>
+  <p>Security &amp; Governance Training Program</p>
+</footer>
+
+</body>
+</html>
