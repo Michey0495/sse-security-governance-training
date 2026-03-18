@@ -151,7 +151,7 @@ a:hover{opacity:.7}
 <div class="hero">
   <div class="hero-badge">SESSION 01</div>
   <h1>ハルシネーション<br><em>見抜く力と防ぐ仕組み</em></h1>
-  <p class="hero-sub">AIがもっともらしく嘘をつく問題にどう対処するか。発生メカニズムの理解から、プロンプト設計による予防、ファクトチェックの実践まで。</p>
+  <p class="hero-sub">AIがもっともらしく嘘をつく問題にどう対処するかを学びます。発生メカニズムの理解から、プロンプト設計による予防、ファクトチェックの実践までを扱います。</p>
   <div class="hero-meta">
     <div class="hero-meta-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -172,15 +172,15 @@ a:hover{opacity:.7}
 
   <div class="topic">
     <div class="topic-title">定義</div>
-    <p>モデルが学習データに存在しない情報を、あたかも事実であるかのように生成する現象。「幻覚」の名の通り、AI自身は嘘をついている自覚がない。出力の文体が自信に満ちているほど、人間は騙されやすい。</p>
+    <p>モデルが学習データに存在しない情報を、あたかも事実であるかのように生成する現象です。「幻覚」の名の通り、AI自身は嘘をついている自覚がありません。出力の文体が自信に満ちているほど、人間は騙されやすくなります。</p>
   </div>
 
   <div class="topic">
     <div class="topic-title">発生メカニズム</div>
     <ul>
-      <li>次トークン予測の確率的性質 ── 「もっともらしい続き」を生成するだけで、真偽の判断は行わない</li>
-      <li>学習データの偏り ── 特定の分野やトピックの情報が薄いと、つじつまを合わせるために架空の情報を生成する</li>
-      <li>知識のカットオフ ── 学習データに含まれない最新情報は原理的に出力できない</li>
+      <li>次トークン予測の確率的性質 ── 「もっともらしい続き」を生成するだけで、真偽の判断は行いません</li>
+      <li>学習データの偏り ── 特定の分野やトピックの情報が薄いと、つじつまを合わせるために架空の情報を生成します</li>
+      <li>知識のカットオフ ── 学習データに含まれない最新情報は原理的に出力できません</li>
     </ul>
   </div>
 
@@ -215,19 +215,19 @@ a:hover{opacity:.7}
   <div class="card-grid">
     <div class="card">
       <h3>「わからない」を許可する</h3>
-      <p>プロンプトに「わからない場合はわからないと答えてください」と明示する。これだけで架空の情報を生成するリスクが下がる。</p>
+      <p>プロンプトに「わからない場合はわからないと答えてください」と明示します。これだけで架空の情報を生成するリスクが下がります。</p>
     </div>
     <div class="card">
       <h3>出典を要求する</h3>
-      <p>「回答には出典URLを付けてください」と指示する。実在する出典を付けられない場合、AIは回答を控えるか、不確実であることを示唆しやすくなる。</p>
+      <p>「回答には出典URLを付けてください」と指示します。実在する出典を付けられない場合、AIは回答を控えるか、不確実であることを示唆しやすくなります。</p>
     </div>
     <div class="card">
       <h3>確信度を数値化</h3>
-      <p>「この回答の確信度を0-100で示してください」と追加する。AIに自己評価させることで、人間が判断しやすくなる。</p>
+      <p>「この回答の確信度を0-100で示してください」と追加します。AIに自己評価させることで、人間が判断しやすくなります。</p>
     </div>
     <div class="card">
       <h3>Ground Truthを添付</h3>
-      <p>正解データ（社内文書、公式マニュアル等）をプロンプトに添付し、その範囲内で回答させる。RAG的なアプローチを手動で実現する方法。</p>
+      <p>正解データ（社内文書、公式マニュアル等）をプロンプトに添付し、その範囲内で回答させます。RAG的なアプローチを手動で実現する方法です。</p>
     </div>
   </div>
 
@@ -237,7 +237,7 @@ a:hover{opacity:.7}
 
   <div class="callout">
     <div class="callout-title">ファクトチェック 3ステップ</div>
-    <p>生成されたテキストを検証する際は、この順序で確認する。</p>
+    <p>生成されたテキストを検証する際は、この順序で確認してください。</p>
   </div>
 
   <div class="h-flow">
@@ -250,8 +250,8 @@ a:hover{opacity:.7}
 
   <div class="topic">
     <ul>
-      <li><a href="https://blog.google/products/gemini/google-gemini-deep-research/" target="_blank" rel="noopener">Deep Research</a>を使ったクロスリファレンス ── 同じトピックを別の情報源と突き合わせる</li>
-      <li>同じ質問を別セッションで再生成し、回答の一貫性を確認する ── 回答が変わる箇所はハルシネーションの可能性が高い</li>
+      <li><a href="https://blog.google/products/gemini/google-gemini-deep-research/" target="_blank" rel="noopener">Deep Research</a>を使ったクロスリファレンス ── 同じトピックを別の情報源と突き合わせます</li>
+      <li>同じ質問を別セッションで再生成し、回答の一貫性を確認します ── 回答が変わる箇所はハルシネーションの可能性が高いです</li>
     </ul>
   </div>
 
@@ -277,7 +277,7 @@ a:hover{opacity:.7}
     <div class="disc-label">EXERCISE</div>
     <h3>AIが生成した事例の真偽を判定する</h3>
     <ol>
-      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>に以下のプロンプトを入力する</li>
+      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>に以下のプロンプトを入力してください</li>
     </ol>
   </div>
 
@@ -288,19 +288,19 @@ a:hover{opacity:.7}
   <div class="flow">
     <div class="flow-step">
       <div class="flow-step-label">Step 1: 生成結果を受け取る</div>
-      <div class="flow-step-desc">Geminiが5つの事例を生成する。社名、施策内容、数値データが含まれるはず。</div>
+      <div class="flow-step-desc">Geminiが5つの事例を生成します。社名、施策内容、数値データが含まれるはずです。</div>
     </div>
     <div class="flow-step">
       <div class="flow-step-label">Step 2: 自分で真偽を判定する</div>
-      <div class="flow-step-desc">5事例のうち、実在する事例と架空の事例を自分の知識と直感で分類する。まだ検索しない。</div>
+      <div class="flow-step-desc">5事例のうち、実在する事例と架空の事例をご自身の知識と直感で分類してください。まだ検索しないでください。</div>
     </div>
     <div class="flow-step">
       <div class="flow-step-label">Step 3: Deep Researchで検証</div>
-      <div class="flow-step-desc">Geminiの<a href="https://blog.google/products/gemini/google-gemini-deep-research/" target="_blank" rel="noopener">Deep Research</a>機能で各事例を検証する。社名・施策内容・数値のどこにハルシネーションがあるか特定する。</div>
+      <div class="flow-step-desc">Geminiの<a href="https://blog.google/products/gemini/google-gemini-deep-research/" target="_blank" rel="noopener">Deep Research</a>機能で各事例を検証する。社名・施策内容・数値のどこにハルシネーションがあるか特定してください。</div>
     </div>
     <div class="flow-step is-end">
       <div class="flow-step-label">Step 4: 全体で共有</div>
-      <div class="flow-step-desc">どの要素（社名 / 施策内容 / 数値）にハルシネーションが多かったか議論する。</div>
+      <div class="flow-step-desc">どの要素（社名 / 施策内容 / 数値）にハルシネーションが多かったか議論してください。</div>
     </div>
   </div>
 
@@ -314,9 +314,9 @@ a:hover{opacity:.7}
     <div class="disc-label">EXERCISE</div>
     <h3>ファクトチェック専用アシスタントをGemで作成する</h3>
     <ol>
-      <li>Geminiの<a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>機能を開く</li>
-      <li>以下のシステム指示を設定する</li>
-      <li>作成した<a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>に先ほどと同じ質問を投げ、出力の違いを確認する</li>
+      <li>Geminiの<a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>機能を開いてください</li>
+      <li>以下のシステム指示を設定してください</li>
+      <li>作成した<a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>に先ほどと同じ質問を投げ、出力の違いを確認してください</li>
     </ol>
   </div>
 
@@ -332,11 +332,106 @@ a:hover{opacity:.7}
 
   <div class="callout">
     <div class="callout-title">比較のポイント</div>
-    <p><a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>適用前と適用後で、出典の有無、[要確認]タグの付与、数値の根拠の明示がどう変わるかを確認する。プロンプト設計だけでハルシネーションのリスクを大幅に下げられることを体感してほしい。</p>
+    <p><a href="https://gemini.google/overview/gems/" target="_blank" rel="noopener">Gem</a>適用前と適用後で、出典の有無、[要確認]タグの付与、数値の根拠の明示がどう変わるかを確認してください。プロンプト設計だけでハルシネーションのリスクを大幅に下げられることを体感していただければ幸いです。</p>
   </div>
 
 </section>
 
+
+<style>
+.quiz-section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px;border-top:1px solid var(--gray-100)}
+.quiz-start-btn{display:block;margin:0 auto 32px;font-family:var(--font-sans);font-size:.92rem;font-weight:700;color:var(--white);background:var(--red);border:none;padding:14px 40px;border-radius:6px;cursor:pointer;transition:opacity .2s}.quiz-start-btn:hover{opacity:.85}.quiz-start-btn:disabled{opacity:.5;cursor:default}
+.quiz-questions{display:none}.quiz-questions.is-visible{display:block}
+.quiz-q-block{margin-bottom:40px}
+.quiz-q-text{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--red)}
+.quiz-choices{display:grid;gap:10px}
+.quiz-choice{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1.5px solid var(--gray-300);border-radius:6px;padding:14px 16px;cursor:pointer;transition:all .15s;font-size:.86rem;color:var(--gray-700);line-height:1.6;text-align:left;width:100%}
+.quiz-choice:hover:not(.is-correct):not(.is-wrong):not(.is-dimmed){border-color:var(--red);background:var(--red-bg)}
+.quiz-choice.is-correct{border-color:#2E7D32;background:#F0FFF0;cursor:default}
+.quiz-choice.is-wrong{border-color:var(--red);background:var(--red-light);cursor:default}
+.quiz-choice.is-dimmed{opacity:.5;cursor:default}
+.quiz-choice-label{font-weight:700;color:var(--dark);flex-shrink:0;min-width:22px}
+.quiz-choice-text{flex:1}
+.quiz-explanation{display:none;margin-top:8px;font-size:.82rem;line-height:1.65;color:var(--gray-500)}
+.quiz-explanation.is-visible{display:block}
+@media(max-width:640px){.quiz-q-text{font-size:.88rem}}
+@media print{.quiz-start-btn{display:none!important}.quiz-questions{display:block!important}}
+</style>
+
+<section class="quiz-section" id="quiz">
+  <div class="section-label">COMPREHENSION CHECK</div>
+  <div class="section-title">理解度チェック</div>
+  <button class="quiz-start-btn">クイズを開始する</button>
+  <div class="quiz-questions">
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q1. ハルシネーションが発生する根本原因はどれか</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">AIが意図的に嘘をついている<span class="quiz-explanation">不正解。AIには「嘘をつく意図」はない。生成モデルは確率分布に基づいて次のトークンを予測しているだけで、真偽の判断を行う仕組みを持っていない。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">次トークン予測の確率的性質で、真偽の判断を行わないため<span class="quiz-explanation">正解。LLMは「もっともらしい続き」を生成する確率モデルであり、出力内容の真偽を検証する機能を持たない。これがハルシネーションの根本原因。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">インターネットからリアルタイムで情報を取得しているため<span class="quiz-explanation">不正解。LLMは学習時点のデータに基づいて回答する。リアルタイムでインターネットを参照しているわけではない（検索連携機能は別）。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">プロンプトの文字数が少なすぎるため<span class="quiz-explanation">不正解。プロンプトの長さとハルシネーションの発生率に直接的な相関はない。短くても長くても発生し得る。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q2. AI生成テキストのファクトチェックで最初に確認すべき要素は</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">文章の文法的な正しさ<span class="quiz-explanation">不正解。LLMは文法的に正しい文章を生成する能力が高い。文法の正しさは内容の正確性を保証しない。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">固有名詞（人名・社名・地名等）の実在性<span class="quiz-explanation">正解。ファクトチェック3ステップの第1段階は固有名詞の検証。AIは実在しない人名・社名・論文名を自信を持って生成することがある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">回答の生成にかかった時間<span class="quiz-explanation">不正解。生成速度と回答の正確性に相関はない。速く生成された回答が正確なこともあれば、時間がかかっても不正確なこともある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">AIモデルのバージョン番号<span class="quiz-explanation">不正解。新しいモデルでもハルシネーションは発生する。GPT-4oでもDOIの36.2%にエラーがあるとの報告がある。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q3. ハルシネーション対策として最も効果的なプロンプト設計は</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">「必ず回答してください」と指示する<span class="quiz-explanation">不正解。「必ず回答して」はAIに無理に答えを作らせることになり、ハルシネーションのリスクがかえって高まる。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">質問をできるだけ短く簡潔にする<span class="quiz-explanation">不正解。質問の短さよりも、「わからない場合の振る舞い」の指定や「出典の要求」の方がハルシネーション対策として効果的。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">「わからない場合はわからないと答えてください」と指示する<span class="quiz-explanation">正解。AIに「不確実な場合は回答を控える」選択肢を与えることで、架空の情報を生成するリスクを大幅に下げられる。出典の要求や確信度の数値化と組み合わせるとより効果的。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">英語でプロンプトを書く<span class="quiz-explanation">不正解。英語は学習データ量が多いが、ハルシネーション対策としての本質的な効果はない。言語に関わらず発生し得る。</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-links">
@@ -350,5 +445,24 @@ a:hover{opacity:.7}
   <p>Security &amp; Governance Training Program</p>
 </footer>
 
+<script>
+(function(){
+var sb=document.querySelector('.quiz-start-btn');
+var qs=document.querySelector('.quiz-questions');
+if(sb&&qs){sb.addEventListener('click',function(){qs.classList.add('is-visible');sb.disabled=true;sb.textContent='回答してください';});}
+document.querySelectorAll('.quiz-q-block').forEach(function(b){
+  var cs=b.querySelectorAll('.quiz-choice');var done=false;
+  cs.forEach(function(c){c.addEventListener('click',function(){
+    if(done)return;done=true;
+    cs.forEach(function(x){
+      var exp=x.querySelector('.quiz-explanation');
+      if(x.getAttribute('data-correct')==='true'){x.classList.add('is-correct');if(exp)exp.classList.add('is-visible');}
+      else if(x===c){x.classList.add('is-wrong');if(exp)exp.classList.add('is-visible');}
+      else{x.classList.add('is-dimmed');}
+    });
+  });});
+});
+})();
+</script>
 </body>
 </html>

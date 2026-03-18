@@ -65,6 +65,11 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 .ref-section{margin-top:24px;padding-top:16px;border-top:1px solid var(--gray-100)}
 .ref-title{font-size:.72rem;font-weight:700;color:var(--gray-500);letter-spacing:.06em;margin-bottom:8px}
 .ref-link{display:inline-block;font-size:.75rem;font-weight:600;color:var(--gray-700);background:var(--gray-100);padding:4px 12px;border-radius:4px;margin:0 6px 6px 0;border:1px solid var(--gray-300);transition:all .15s;text-decoration:none}.ref-link:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);opacity:1}
+.code-block{background:var(--gray-900);color:#E0E0E0;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;padding:20px 24px;border-radius:var(--radius);overflow-x:auto;margin:16px 0;white-space:pre}
+.code-block .cm{color:#6A9955}.code-block .str{color:#CE9178}.code-block .kw{color:#569CD6}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.tool-card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:20px;transition:box-shadow .2s}.tool-card:hover{box-shadow:var(--shadow)}
+.tool-card h4{font-size:.9rem;font-weight:700;margin-bottom:6px;color:var(--dark)}.tool-card p{font-size:.82rem;color:var(--gray-700);line-height:1.7;margin-bottom:0}
 .site-footer{margin-top:auto;max-width:var(--max-w);margin-left:auto;margin-right:auto;width:100%;padding:40px 24px;border-top:1px solid var(--gray-100);text-align:center;font-size:.78rem;color:var(--gray-500)}
 .footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}.footer-links a{font-weight:600;font-size:.78rem}
 @media(max-width:640px){.hero h1{font-size:1.5rem}.hero-meta{flex-direction:column;align-items:center;gap:12px}.card-grid{grid-template-columns:1fr}.section-title{font-size:1.1rem}.header-nav{gap:10px}.hero{padding:80px 20px 48px}.section{padding:48px 20px 36px}}
@@ -90,7 +95,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 <div class="hero">
   <div class="hero-badge">SESSION 02</div>
   <h1>権利侵害<br><em>生成物は誰のものか</em></h1>
-  <p class="hero-sub">AIの生成物に潜む著作権・ライセンスリスクを見極める。テキスト、コード、画像のそれぞれで異なるリスクと、実務で使えるチェック手法を学ぶ。</p>
+  <p class="hero-sub">AIの生成物に潜む著作権・ライセンスリスクを見極めます。テキスト、コード、画像のそれぞれで異なるリスクと、実務で使えるチェック手法を学びます。</p>
   <div class="hero-meta">
     <div class="hero-meta-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -118,7 +123,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     <div class="card">
       <div class="card-num">LAW</div>
       <h3><a href="https://elaws.e-gov.go.jp/document?lawid=345AC0000000048" target="_blank" rel="noopener">著作権法30条の4 &#8599;</a></h3>
-      <p>AI学習段階での著作物利用は、原則として著作権侵害に該当しないとされている。ただし「享受目的」がある場合は例外。</p>
+      <p>AI学習段階での著作物利用は、原則として著作権侵害に該当しないとされています。ただし「享受目的」がある場合は例外です。</p>
       <ul>
         <li>学習段階 ── 原則OK</li>
         <li>生成段階 ── 既存著作物との類似性・依拠性があれば侵害の可能性</li>
@@ -127,7 +132,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     <div class="card">
       <div class="card-num">POINT</div>
       <h3>著作物性の判断基準</h3>
-      <p>AI生成物に著作物性が認められるには、人間の「創作的寄与」が必要。単にプロンプトを投げただけでは著作物にならない可能性がある。</p>
+      <p>AI生成物に著作物性が認められるには、人間の「創作的寄与」が必要です。単にプロンプトを投げただけでは著作物にならない可能性があります。</p>
       <ul>
         <li>「類似性」── 既存著作物と表現が似ているか</li>
         <li>「依拠性」── 既存著作物に基づいて生成されたか</li>
@@ -137,7 +142,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 
   <div class="callout">
     <div class="callout-title">文化庁の見解（2024年3月）</div>
-    <p>文化庁「<a href="https://www.bunka.go.jp/seisaku/chosakuken/pdf/93903601_01.pdf" target="_blank" rel="noopener">AIと著作権に関する考え方について</a>」では、AI生成物が既存の著作物と類似し、かつ依拠性が認められる場合は著作権侵害になりうるとしている。プロンプトで特定の作家名やスタイルを指定する行為は、依拠性の根拠になり得る。</p>
+    <p>文化庁「<a href="https://www.bunka.go.jp/seisaku/chosakuken/pdf/93903601_01.pdf" target="_blank" rel="noopener">AIと著作権に関する考え方について</a>」では、AI生成物が既存の著作物と類似し、かつ依拠性が認められる場合は著作権侵害になりうるとしている。プロンプトで特定の作家名やスタイルを指定する行為は、依拠性の根拠になり得ます。</p>
   </div>
 
   <!-- コード -->
@@ -159,13 +164,13 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 
   <div class="topic">
     <ul>
-      <li><a href="https://githubcopilotlitigation.com/" target="_blank" rel="noopener">GitHub Copilot訴訟</a>（Doe v. GitHub, 2022年提訴） ── オープンソースコードでの学習とライセンス違反が争点。2024年にDMCA関連の争点で控訴審へ移行</li>
+      <li><a href="https://githubcopilotlitigation.com/" target="_blank" rel="noopener">GitHub Copilot訴訟</a>（Doe v. GitHub, 2022年提訴） ── オープンソースコードでの学習とライセンス違反が争点。2024年にDMCA関連の争点で控訴審へ移行しています</li>
     </ul>
   </div>
 
   <div class="callout-warn">
     <div class="callout-title">AI Package Hallucination（再掲）</div>
-    <p>AIが存在しないパッケージ名を提案し、攻撃者がその名前で悪意あるパッケージを登録するリスク（<a href="https://www.bleepingcomputer.com/news/security/ai-hallucinated-code-dependencies-become-new-supply-chain-risk/" target="_blank" rel="noopener">Slopsquatting</a>）。対策として、依存パッケージの実在確認、ダウンロード数やメンテナンス状況のチェックが必須。</p>
+    <p>AIが存在しないパッケージ名を提案し、攻撃者がその名前で悪意あるパッケージを登録するリスク（<a href="https://www.bleepingcomputer.com/news/security/ai-hallucinated-code-dependencies-become-new-supply-chain-risk/" target="_blank" rel="noopener">Slopsquatting</a>）。対策として、依存パッケージの実在確認、ダウンロード数やメンテナンス状況のチェックが必須です。</p>
   </div>
 
   <!-- 画像 -->
@@ -174,7 +179,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     <ul>
       <li>学習データに含まれる著作物の問題 ── <a href="https://jipel.law.nyu.edu/andersen-v-stability-ai-the-landmark-case-unpacking-the-copyright-risks-of-ai-image-generators/" target="_blank" rel="noopener">Andersen v. Stability AI訴訟</a>等が進行中（2026年9月公判予定）</li>
       <li>商用利用時の注意点 ── 生成画像に既存キャラクターやブランドロゴが混入するリスク</li>
-      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>（<a href="https://deepmind.google/technologies/imagen-3/" target="_blank" rel="noopener">Imagen 3</a>）の利用規約における商用利用条件を必ず確認する</li>
+      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>（<a href="https://deepmind.google/technologies/imagen-3/" target="_blank" rel="noopener">Imagen 3</a>）の利用規約における商用利用条件を必ず確認してください</li>
     </ul>
   </div>
 
@@ -193,32 +198,62 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 
   <!-- テキスト編 -->
   <div class="topic">
-    <div class="topic-title">テキスト編</div>
+    <div class="topic-title">テキスト編: Google検索で完全一致を確認する</div>
   </div>
 
   <div class="disc">
     <div class="disc-label">EXERCISE</div>
     <h3>生成テキストの一致度を検証する</h3>
     <ol>
-      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>に業務で使いそうな文章を生成させる（例: 製品紹介文、プレスリリース）</li>
-      <li>生成文の特徴的な一文をコピーし、Google検索に貼り付ける</li>
-      <li>既存コンテンツとの一致度を確認する</li>
-      <li>一致率が高い場合のリライト方針を検討する</li>
+      <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>に以下のサンプルプロンプトで文章を生成させてください</li>
+      <li>生成文から特徴的な一文をコピーしてください</li>
+      <li>その一文を <strong>"" （ダブルクォーテーション）</strong>で囲んでGoogle検索してください</li>
+      <li>完全一致するWebページが見つかるか確認してください</li>
     </ol>
   </div>
+
+  <div class="code-block"><span class="cm">// Gemini に入力するサンプルプロンプト（コピーして使用）</span>
+
+<span class="kw">プロンプト例1:</span>
+当社の新製品「スマートオフィスチェア」のプレスリリースを300字で作成してください。
+人間工学に基づいた設計、AIによる姿勢補正機能、価格は79,800円という情報を含めてください。
+
+<span class="kw">プロンプト例2:</span>
+新入社員向けの情報セキュリティ研修の案内メールを作成してください。
+開催日は4月15日、場所は本社5F会議室、持ち物はノートPC。</div>
 
   <div class="flow">
     <div class="flow-step">
       <div class="flow-step-label">Geminiで文章生成</div>
-      <div class="flow-step-desc">業務で実際に使いそうなテーマで依頼する。</div>
+      <div class="flow-step-desc">上記のプロンプトをコピーしてGeminiに貼り付け、文章を生成してください。</div>
     </div>
     <div class="flow-step">
-      <div class="flow-step-label">Google検索で一致確認</div>
-      <div class="flow-step-desc">生成文の一部を""（引用符）で囲んで検索し、完全一致するページがないか確認する。</div>
+      <div class="flow-step-label">特徴的な一文を選ぶ</div>
+      <div class="flow-step-desc">生成された文章から、固有表現を含まない「汎用的な表現」の一文を選んでください。固有の製品名を含む文は一致しにくいため、AIが自発的に生成した修飾表現に着目してください。</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-label">Google検索で完全一致確認</div>
+      <div class="flow-step-desc">選んだ一文を <strong>"" で囲んで</strong> Google検索に入力する。例: <code>"快適な座り心地と優れた機能性を兼ね備えた"</code> ── ダブルクォーテーションで囲むことで、完全一致のページだけが検索結果に表示されます。</div>
     </div>
     <div class="flow-step is-end">
       <div class="flow-step-label">リライト判断</div>
-      <div class="flow-step-desc">一致が見つかった場合は、表現を変えて再生成するか、自分で書き直す。</div>
+      <div class="flow-step-desc">一致が見つかった場合は、表現を変えて再生成するか自分で書き直してください。「一致が0件」でも安心せず、次に紹介するコピペチェッカーでも検証してください。</div>
+    </div>
+  </div>
+
+  <div class="topic" style="margin-top:32px">
+    <div class="topic-title">もう一つの手段: コピペチェッカーを使う</div>
+    <p>Google検索のダブルクォーテーション方式は「完全一致」しか検出できません。表現を少し変えた類似文を見つけるには、コピペチェッカーが有効です。</p>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h4><a href="https://ccd.cloud/" target="_blank" rel="noopener">CopyContentDetector &#8599;</a></h4>
+      <p>登録不要、4,000文字まで無料で回数無制限です。類似度を3段階で判定し、一致箇所を色分け表示します。日本語の精度が高く、国内で最も広く使われています。</p>
+    </div>
+    <div class="tool-card">
+      <h4><a href="https://copyrun.net/" target="_blank" rel="noopener">こぴらん &#8599;</a></h4>
+      <p>テキストを貼り付けてボタンを押すだけです。文単位でWeb上の類似ページを検出し、一致率とURLを一覧表示します。UIが極めてシンプルで手軽です。</p>
     </div>
   </div>
 
@@ -231,9 +266,9 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     <div class="disc-label">EXERCISE</div>
     <h3>生成画像の類似検索を行う</h3>
     <ol>
-      <li>Geminiの画像生成機能で業務用イメージ画像を生成する</li>
-      <li>生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>で検索し、類似画像の有無を確認する</li>
-      <li>類似画像が見つかった場合は、プロンプトを修正して再生成する</li>
+      <li>Geminiの画像生成機能で業務用イメージ画像を生成してください</li>
+      <li>生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>で検索し、類似画像の有無を確認してください</li>
+      <li>類似画像が見つかった場合は、プロンプトを修正して再生成してください</li>
     </ol>
   </div>
 
@@ -244,16 +279,135 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     </div>
     <div class="flow-step">
       <div class="flow-step-label">Googleレンズで類似検索</div>
-      <div class="flow-step-desc">生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>にアップロードし、視覚的に類似した既存画像がないか確認する。</div>
+      <div class="flow-step-desc">生成画像を<a href="https://lens.google/" target="_blank" rel="noopener">Googleレンズ</a>にアップロードし、視覚的に類似した既存画像がないか確認してください。</div>
     </div>
     <div class="flow-step is-end">
       <div class="flow-step-label">対応フロー</div>
-      <div class="flow-step-desc">類似画像あり → プロンプト修正 → 再生成 → 再チェック のサイクルを回す。</div>
+      <div class="flow-step-desc">類似画像あり → プロンプト修正 → 再生成 → 再チェック のサイクルを回してください。</div>
+    </div>
+  </div>
+
+  <div class="topic" style="margin-top:32px">
+    <div class="topic-title">Googleレンズ以外の類似画像チェックツール</div>
+    <p>Googleレンズは万能ではありません。検索対象のデータベースが異なるため、複数のツールを併用すると見落としを減らせます。</p>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <h4><a href="https://tineye.com/" target="_blank" rel="noopener">TinEye &#8599;</a></h4>
+      <p>逆画像検索の老舗です。数十億枚のインデックスを持ち、トリミングや色調変更された画像でも元画像を検出できます。完全一致の追跡に強みがあります。</p>
+    </div>
+    <div class="tool-card">
+      <h4><a href="https://lenso.ai/" target="_blank" rel="noopener">lenso.ai &#8599;</a></h4>
+      <p>著作権画像検索に特化した新しいサービスです。顔認識や場所検索も備え、生成画像が既存の写真素材と似ていないかを幅広く検証できます。日本語UIにも対応しています。</p>
+    </div>
+    <div class="tool-card">
+      <h4><a href="https://www.bing.com/images" target="_blank" rel="noopener">Bing Visual Search &#8599;</a></h4>
+      <p>Bingの画像検索でカメラアイコンから画像をアップロードできます。画像内の複数オブジェクトを個別に認識する機能があり、Googleとは異なるデータベースを検索できます。</p>
+    </div>
+    <div class="tool-card">
+      <h4><a href="https://yandex.com/images" target="_blank" rel="noopener">Yandex Images &#8599;</a></h4>
+      <p>「似ているが完全一致ではない画像」の検出に強みがあります。人物写真の出典調査やパクリ画像の追跡では、Googleを上回る検出力を持つ場面があります。</p>
     </div>
   </div>
 
 </section>
 
+
+<style>
+.quiz-section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px;border-top:1px solid var(--gray-100)}
+.quiz-start-btn{display:block;margin:0 auto 32px;font-family:var(--font-sans);font-size:.92rem;font-weight:700;color:var(--white);background:var(--red);border:none;padding:14px 40px;border-radius:6px;cursor:pointer;transition:opacity .2s}.quiz-start-btn:hover{opacity:.85}.quiz-start-btn:disabled{opacity:.5;cursor:default}
+.quiz-questions{display:none}.quiz-questions.is-visible{display:block}
+.quiz-q-block{margin-bottom:40px}
+.quiz-q-text{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--red)}
+.quiz-choices{display:grid;gap:10px}
+.quiz-choice{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1.5px solid var(--gray-300);border-radius:6px;padding:14px 16px;cursor:pointer;transition:all .15s;font-size:.86rem;color:var(--gray-700);line-height:1.6;text-align:left;width:100%}
+.quiz-choice:hover:not(.is-correct):not(.is-wrong):not(.is-dimmed){border-color:var(--red);background:var(--red-bg)}
+.quiz-choice.is-correct{border-color:#2E7D32;background:#F0FFF0;cursor:default}
+.quiz-choice.is-wrong{border-color:var(--red);background:var(--red-light);cursor:default}
+.quiz-choice.is-dimmed{opacity:.5;cursor:default}
+.quiz-choice-label{font-weight:700;color:var(--dark);flex-shrink:0;min-width:22px}
+.quiz-choice-text{flex:1}
+.quiz-explanation{display:none;margin-top:8px;font-size:.82rem;line-height:1.65;color:var(--gray-500)}
+.quiz-explanation.is-visible{display:block}
+@media(max-width:640px){.quiz-q-text{font-size:.88rem}}
+@media print{.quiz-start-btn{display:none!important}.quiz-questions{display:block!important}}
+</style>
+
+<section class="quiz-section" id="quiz">
+  <div class="section-label">COMPREHENSION CHECK</div>
+  <div class="section-title">理解度チェック</div>
+  <button class="quiz-start-btn">クイズを開始する</button>
+  <div class="quiz-questions">
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q1. AI生成物の著作権侵害が成立する条件はどれか</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">AIが生成したものはすべて著作権侵害になる<span class="quiz-explanation">不正解。AI生成物が即座に侵害になるわけではない。既存の著作物との類似性と依拠性の両方が認められて初めて侵害の可能性が生じる。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">既存著作物との「類似性」と「依拠性」の両方が認められる場合<span class="quiz-explanation">正解。文化庁の見解でも、AI生成物が既存著作物と表現が似ており（類似性）、かつ既存著作物に基づいて生成されたと認められる場合（依拠性）に著作権侵害になり得るとしている。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">AIを商用利用した場合のみ侵害になる<span class="quiz-explanation">不正解。商用利用かどうかは侵害の成立要件ではない。個人利用でも類似性・依拠性が認められれば侵害の可能性がある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">プロンプトが100文字以上の場合に侵害リスクが生じる<span class="quiz-explanation">不正解。プロンプトの文字数と著作権侵害の関係はない。ただし、プロンプトで特定の作家名やスタイルを指定する行為は依拠性の根拠になり得る。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q2. GPLライセンスのコードがAI生成物に混入した場合のリスクは</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">リスクなし。AIが生成したのでライセンスは適用されない<span class="quiz-explanation">不正解。AIがGPLコードを学習データから再現した場合、そのライセンス条件が適用される可能性がある。GitHub Copilot訴訟でもこの点が争われている。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">派生物全体のソースコード公開義務が発生する可能性がある<span class="quiz-explanation">正解。GPLは「コピーレフト」ライセンスであり、派生物にも同じライセンスの適用とソースコード公開が求められる。AI生成コードにGPLのコードが混入すると、プロジェクト全体に影響する可能性がある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">罰金が自動的に発生する<span class="quiz-explanation">不正解。ライセンス違反は民事上の問題であり、自動的に罰金が科されるわけではない。ただし訴訟リスクや損害賠償のリスクは存在する。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">MITライセンスに自動変換される<span class="quiz-explanation">不正解。ライセンスが自動的に変換される仕組みはない。GPLのコードが含まれれば、GPLの条件が適用される。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q3. 生成テキストの権利チェックで「ダブルクォーテーション検索」が有効な理由は</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">Google検索の結果数が増えるため<span class="quiz-explanation">不正解。ダブルクォーテーションで囲むと、むしろ結果数は減る。完全一致のみに絞り込まれるため。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">完全一致するページだけが検索結果に表示されるため<span class="quiz-explanation">正解。"" で囲むことで、その文字列と完全に一致するWebページだけが表示される。生成テキストが既存コンテンツのコピーかどうかをピンポイントで確認できる。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">AI生成テキストだけを自動検出できるため<span class="quiz-explanation">不正解。ダブルクォーテーション検索にAI生成テキスト検出機能はない。あくまで完全一致の文字列を検索するだけ。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">検索速度が高速になるため<span class="quiz-explanation">不正解。検索速度とは無関係。目的は「一致するコンテンツの有無」を確認すること。</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-links">
@@ -267,5 +421,24 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
   <p>Security &amp; Governance Training Program</p>
 </footer>
 
+<script>
+(function(){
+var sb=document.querySelector('.quiz-start-btn');
+var qs=document.querySelector('.quiz-questions');
+if(sb&&qs){sb.addEventListener('click',function(){qs.classList.add('is-visible');sb.disabled=true;sb.textContent='回答してください';});}
+document.querySelectorAll('.quiz-q-block').forEach(function(b){
+  var cs=b.querySelectorAll('.quiz-choice');var done=false;
+  cs.forEach(function(c){c.addEventListener('click',function(){
+    if(done)return;done=true;
+    cs.forEach(function(x){
+      var exp=x.querySelector('.quiz-explanation');
+      if(x.getAttribute('data-correct')==='true'){x.classList.add('is-correct');if(exp)exp.classList.add('is-visible');}
+      else if(x===c){x.classList.add('is-wrong');if(exp)exp.classList.add('is-visible');}
+      else{x.classList.add('is-dimmed');}
+    });
+  });});
+});
+})();
+</script>
 </body>
 </html>

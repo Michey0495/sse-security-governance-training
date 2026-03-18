@@ -97,7 +97,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 <div class="hero">
   <div class="hero-badge">SESSION 04</div>
   <h1>機密情報漏えいと<br><em>データプライバシー</em></h1>
-  <p class="hero-sub">どこまでAIに入力して良いのか。その判断基準を持つ。サービスごとのデータ取り扱いの違いと、実務で即使える3段階分類を学ぶ。</p>
+  <p class="hero-sub">どこまでAIに入力して良いのか、その判断基準を身につけていただきます。サービスごとのデータ取り扱いの違いと、実務で即使える3段階分類を学びます。</p>
   <div class="hero-meta">
     <div class="hero-meta-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -118,7 +118,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 
   <div class="topic">
     <div class="topic-title">サービス別のデータ利用ポリシー</div>
-    <p>「チャット履歴OFF」と「学習データ除外」は別物。履歴を非表示にしても、サーバー側で品質改善に利用される場合がある。サービスごとの違いを正確に理解する必要がある。</p>
+    <p>「チャット履歴OFF」と「学習データ除外」は別物です。履歴を非表示にしても、サーバー側で品質改善に利用される場合があります。サービスごとの違いを正確に理解する必要があります。</p>
   </div>
 
   <div class="tbl-wrap">
@@ -141,22 +141,22 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
     <div class="card">
       <div class="card-num">SCENARIO 01</div>
       <h3>社内文書の丸貼り</h3>
-      <p>社内文書をそのままコピーして要約させる。文書に含まれる未公開情報、戦略情報がサービス提供者のサーバーを経由する。</p>
+      <p>社内文書をそのままコピーして要約させるケースです。文書に含まれる未公開情報、戦略情報がサービス提供者のサーバーを経由します。</p>
     </div>
     <div class="card">
       <div class="card-num">SCENARIO 02</div>
       <h3>個人情報を含むCSV</h3>
-      <p>顧客リストや従業員名簿をCSVでアップロードして分析させる。氏名、住所、電話番号が外部に渡る。</p>
+      <p>顧客リストや従業員名簿をCSVでアップロードして分析させるケースです。氏名、住所、電話番号が外部に渡ります。</p>
     </div>
     <div class="card">
       <div class="card-num">SCENARIO 03</div>
       <h3>コード内の認証情報</h3>
-      <p>ソースコードに埋め込まれたAPIキー、パスワード、接続文字列をそのまま貼り付けてデバッグを依頼する。</p>
+      <p>ソースコードに埋め込まれたAPIキー、パスワード、接続文字列をそのまま貼り付けてデバッグを依頼するケースです。</p>
     </div>
     <div class="card">
       <div class="card-num">SCENARIO 04</div>
       <h3>未公開戦略情報</h3>
-      <p>会議議事録に含まれる新規事業計画、M&amp;A情報、価格戦略を入力して整理させる。</p>
+      <p>会議議事録に含まれる新規事業計画、M&amp;A情報、価格戦略を入力して整理させるケースです。</p>
     </div>
   </div>
 
@@ -181,7 +181,7 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 
   <div class="callout">
     <div class="callout-title">判断に迷ったら</div>
-    <p>「この入力内容が翌日のニュースに出たら困るか」を自問する。困るなら入力しない。この一文が最もシンプルで有効な判断基準。</p>
+    <p>「この入力内容が翌日のニュースに出たら困るか」を自問してください。困るなら入力しないでください。この一文が最もシンプルで有効な判断基準です。</p>
   </div>
 </section>
 
@@ -192,52 +192,152 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
   <div class="section-title">情報分類クイズ</div>
 
   <div class="topic">
-    <p>講師が5つの業務シナリオを読み上げる。「OK / 加工すればOK / NG」を挙手で即答する。判断が割れたシナリオは議論する。</p>
-    <p>正解は一つではない。自社のルールを持つことが目的。</p>
+    <p>講師が5つの業務シナリオを読み上げます。「OK / 加工すればOK / NG」を挙手で即答してください。判断が割れたシナリオは議論します。</p>
+    <p>正解は一つではありません。自社のルールを持つことが目的です。</p>
   </div>
 
-  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+  <div class="quiz-item">
     <div class="quiz-q">Q1: 取引先へのメール文面をAIに下書きさせたい（取引先名・金額を含む）</div>
+    <button class="quiz-show-btn">回答を表示</button>
     <div class="quiz-a">
       <span class="quiz-tag warn">加工すればOK</span>
-      <p style="margin-top:8px">取引先名を「A社」、金額を「XXX万円」に置き換えてから依頼する。文面の構成やトーンだけAIに作らせ、固有情報は自分で埋める。</p>
+      <p style="margin-top:8px">取引先名を「A社」、金額を「XXX万円」に置き換えてから依頼してください。文面の構成やトーンだけAIに作らせ、固有情報はご自身で埋めてください。</p>
     </div>
   </div>
 
-  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+  <div class="quiz-item">
     <div class="quiz-q">Q2: 社内マニュアルの文章をわかりやすくリライトさせたい</div>
+    <button class="quiz-show-btn">回答を表示</button>
     <div class="quiz-a">
       <span class="quiz-tag ok">OK（機密性による）</span>
-      <p style="margin-top:8px">社内マニュアルの内容が機密情報でなければ問題ない。ただし、未公開の製品仕様や技術情報が含まれる場合は加工が必要。</p>
+      <p style="margin-top:8px">社内マニュアルの内容が機密情報でなければ問題ありません。ただし、未公開の製品仕様や技術情報が含まれる場合は加工が必要です。</p>
     </div>
   </div>
 
-  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+  <div class="quiz-item">
     <div class="quiz-q">Q3: 採用候補者の履歴書を要約させたい</div>
+    <button class="quiz-show-btn">回答を表示</button>
     <div class="quiz-a">
       <span class="quiz-tag ng">NG</span>
-      <p style="margin-top:8px">氏名、住所、学歴、職歴は個人情報そのもの。マスキングしても要約の意味がなくなるため、AIに入力すべきでない。</p>
+      <p style="margin-top:8px">氏名、住所、学歴、職歴は個人情報そのものです。マスキングしても要約の意味がなくなるため、AIに入力すべきではありません。</p>
     </div>
   </div>
 
-  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+  <div class="quiz-item">
     <div class="quiz-q">Q4: 公開済みプレスリリースの英訳をさせたい</div>
+    <button class="quiz-show-btn">回答を表示</button>
     <div class="quiz-a">
       <span class="quiz-tag ok">OK</span>
-      <p style="margin-top:8px">公開済みの情報であり、機密性は低い。翻訳精度のチェックは別途必要だが、入力自体に問題はない。</p>
+      <p style="margin-top:8px">公開済みの情報であり、機密性は低いです。翻訳精度のチェックは別途必要ですが、入力自体に問題はありません。</p>
     </div>
   </div>
 
-  <div class="quiz-item" onclick="this.classList.toggle('is-open')">
+  <div class="quiz-item">
     <div class="quiz-q">Q5: 自社プロダクトのソースコードのバグを見つけさせたい</div>
+    <button class="quiz-show-btn">回答を表示</button>
     <div class="quiz-a">
       <span class="quiz-tag warn">加工すればOK</span>
-      <p style="margin-top:8px">バグ箇所の関数だけ抽出し、変数名やクラス名を汎用的なものに置き換える。APIキーや接続先URLは必ず削除してから入力する。</p>
+      <p style="margin-top:8px">バグ箇所の関数だけ抽出し、変数名やクラス名を汎用的なものに置き換えてください。APIキーや接続先URLは必ず削除してから入力してください。</p>
     </div>
   </div>
 
 </section>
 
+<style>
+.quiz-show-btn{font-family:var(--font-sans);font-size:.78rem;font-weight:700;color:var(--red);background:var(--white);border:1.5px solid var(--red);padding:6px 16px;border-radius:4px;cursor:pointer;transition:all .2s;margin-top:10px}.quiz-show-btn:hover{background:var(--red-bg)}
+.quiz-section{max-width:var(--max-w);margin:0 auto;padding:60px 24px 48px;border-top:1px solid var(--gray-100)}
+.quiz-start-btn{display:block;margin:0 auto 32px;font-family:var(--font-sans);font-size:.92rem;font-weight:700;color:var(--white);background:var(--red);border:none;padding:14px 40px;border-radius:6px;cursor:pointer;transition:opacity .2s}.quiz-start-btn:hover{opacity:.85}.quiz-start-btn:disabled{opacity:.5;cursor:default}
+.quiz-questions{display:none}.quiz-questions.is-visible{display:block}
+.quiz-q-block{margin-bottom:40px}
+.quiz-q-text{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--red)}
+.quiz-choices{display:grid;gap:10px}
+.quiz-choice{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1.5px solid var(--gray-300);border-radius:6px;padding:14px 16px;cursor:pointer;transition:all .15s;font-size:.86rem;color:var(--gray-700);line-height:1.6;text-align:left;width:100%}
+.quiz-choice:hover:not(.is-correct):not(.is-wrong):not(.is-dimmed){border-color:var(--red);background:var(--red-bg)}
+.quiz-choice.is-correct{border-color:#2E7D32;background:#F0FFF0;cursor:default}
+.quiz-choice.is-wrong{border-color:var(--red);background:var(--red-light);cursor:default}
+.quiz-choice.is-dimmed{opacity:.5;cursor:default}
+.quiz-choice-label{font-weight:700;color:var(--dark);flex-shrink:0;min-width:22px}
+.quiz-choice-text{flex:1}
+.quiz-explanation{display:none;margin-top:8px;font-size:.82rem;line-height:1.65;color:var(--gray-500)}
+.quiz-explanation.is-visible{display:block}
+@media(max-width:640px){.quiz-q-text{font-size:.88rem}}
+@media print{.quiz-start-btn{display:none!important}.quiz-questions{display:block!important}.quiz-show-btn{display:none!important}.quiz-a{display:block!important}}
+</style>
+
+<section class="quiz-section" id="quiz">
+  <div class="section-label">COMPREHENSION CHECK</div>
+  <div class="section-title">理解度チェック</div>
+  <button class="quiz-start-btn">クイズを開始する</button>
+  <div class="quiz-questions">
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q1. 「チャット履歴OFF」に設定した場合のデータの扱いとして正しいのは</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">サーバー側にデータは一切送信されない<span class="quiz-explanation">不正解。履歴OFFにしても、回答生成のためにデータはサーバーに送信される。「履歴OFF = 送信なし」ではない。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">履歴は非表示になるが、品質改善に利用される場合がある<span class="quiz-explanation">正解。「チャット履歴OFF」と「学習データ除外」は別物。履歴を非表示にしても、サーバー側で品質改善に利用されるケースがある。サービスごとのポリシーを正確に確認する必要がある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">データは暗号化されて保存される<span class="quiz-explanation">不正解。暗号化の有無と「学習利用の有無」は別の問題。暗号化されていてもモデルの学習に使われる可能性はある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">24時間後に自動削除される<span class="quiz-explanation">不正解。自動削除の期間はサービスやプランによって異なる。一律24時間とは限らない。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q2. AIへの入力判断で最もシンプルかつ有効な基準は</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">上司に毎回確認する<span class="quiz-explanation">不正解。上司への確認は重要だが、毎回の判断基準としては非効率。まず自分で判断できる基準を持つべき。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">AIの利用規約を全文読んでから判断する<span class="quiz-explanation">不正解。利用規約の確認は重要だが、毎回の入力判断の基準としては現実的でない。もっとシンプルな判断基準がある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">「この入力内容が翌日のニュースに出たら困るか」を自問する<span class="quiz-explanation">正解。困るなら入力しない。この一文が最もシンプルで有効な判断基準。迷った時にすぐ使える実用的なルール。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">情報セキュリティ部門に都度申請する<span class="quiz-explanation">不正解。部門への相談は重要なケースもあるが、日常的な入力のたびに申請するのは現実的でない。自分で判断できる基準を持つことが先。</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-q-block">
+      <div class="quiz-q-text">Q3. ソースコードのバグ調査をAIに依頼する際の適切な対応は</div>
+      <div class="quiz-choices">
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">A</span>
+          <span class="quiz-choice-text">コード全体をそのまま貼り付ける<span class="quiz-explanation">不正解。コード全体には認証情報、APIキー、接続文字列、社内独自のクラス名やアーキテクチャ情報が含まれるリスクがある。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="true">
+          <span class="quiz-choice-label">B</span>
+          <span class="quiz-choice-text">バグ箇所の関数のみ抽出し、変数名を汎用化、APIキー等を削除してから入力する<span class="quiz-explanation">正解。必要最小限のコードだけを抽出し、固有の変数名やクラス名を汎用的なものに置き換え、認証情報は必ず削除する。「加工すればOK」の典型的なパターン。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">C</span>
+          <span class="quiz-choice-text">コードを画像としてスクリーンショットで送る<span class="quiz-explanation">不正解。画像でもAIはOCRで内容を読み取れるため、テキストで送るのと本質的に同じリスクがある。加工が必要な点は変わらない。</span></span>
+        </div>
+        <div class="quiz-choice" data-correct="false">
+          <span class="quiz-choice-label">D</span>
+          <span class="quiz-choice-text">AI利用を諦めて自分で直す<span class="quiz-explanation">不正解。適切に加工すればAIを活用できる。コード全体の入力はNGだが、最小限に抽出・匿名化すれば安全にデバッグ支援を受けられる。</span></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <footer class="site-footer">
   <div class="footer-links">
@@ -252,9 +352,33 @@ a{color:var(--red);text-decoration:none;transition:opacity .2s}a:hover{opacity:.
 </footer>
 
 <script>
-document.querySelectorAll('.quiz-item').forEach(function(q){
-  q.addEventListener('click',function(){this.classList.toggle('is-open')});
+(function(){
+// 情報分類クイズのボタン
+document.querySelectorAll('.quiz-show-btn').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var item=this.closest('.quiz-item');
+    item.classList.toggle('is-open');
+    this.textContent=item.classList.contains('is-open')?'回答を隠す':'回答を表示';
+  });
 });
+// 理解度チェッククイズ
+var sb=document.querySelector('.quiz-start-btn');
+var qs=document.querySelector('.quiz-questions');
+if(sb&&qs){sb.addEventListener('click',function(){qs.classList.add('is-visible');sb.disabled=true;sb.textContent='回答してください';});}
+document.querySelectorAll('.quiz-q-block').forEach(function(b){
+  var cs=b.querySelectorAll('.quiz-choice');var done=false;
+  cs.forEach(function(c){c.addEventListener('click',function(){
+    if(done)return;done=true;
+    cs.forEach(function(x){
+      var exp=x.querySelector('.quiz-explanation');
+      if(x.getAttribute('data-correct')==='true'){x.classList.add('is-correct');if(exp)exp.classList.add('is-visible');}
+      else if(x===c){x.classList.add('is-wrong');if(exp)exp.classList.add('is-visible');}
+      else{x.classList.add('is-dimmed');}
+    });
+  });});
+});
+})();
 </script>
 </body>
 </html>
